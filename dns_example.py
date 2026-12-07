@@ -1,13 +1,13 @@
 import os
 import sys
 
-from cloudflare import Cloudflare
+from CloudFlare import cloudflare # this import was wrong! needed to swap the capitalizations
 
 zone_id = os.getenv("CLOUDFLARE_ZONE_ID")
 if zone_id is None:
     sys.exit("CLOUDFLARE_ZONE_ID is not defined")
 
-client = Cloudflare()
+client = cloudflare()
 
 record = client.dns.records.create(
     zone_id=zone_id,
